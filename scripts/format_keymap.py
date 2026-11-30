@@ -67,6 +67,8 @@ KP = {
     "LC(UP)": "MISSION CTL", "LG(TAB)": "TASK VIEW", "LC(LA(LGUI))": "MEGA",
     "LS(LA(N2))": "EUR", "LA(S)": "SS", "RA(N5)": "EUR", "RA(S)": "SS",
     "RA(Q)": "AE", "RA(P)": "OE", "RA(Y)": "UE",
+    "LG(LEFT)": "LN START", "LA(LEFT)": "WORD BK", "LA(RIGHT)": "WORD FW",
+    "LG(RIGHT)": "LN END", "LC(LEFT)": "WORD BK", "LC(RIGHT)": "WORD FW",
 }
 Binding = namedtuple("Binding", "alias expr behavior params")
 
