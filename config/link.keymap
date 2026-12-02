@@ -64,6 +64,7 @@
 #define LINK_BRI_UP &kp C_BRI_UP
 #define LINK_SPC &lt_spc L_NAV SPACE
 #define LINK_BOOT &boot_hold 0 0
+#define LINK_BTCLR &btclr_hold BT_CLR_CMD 0
 
 // Home row mods and the Esc key on the Caps Lock position. Shared by MAC and WIN where the
 // modifier is the same (S, D, K, L); otherwise _M is MAC (Mac order) and _W is WIN.
@@ -222,6 +223,18 @@
             tapping-term-ms = <2000>;
         };
 
+        // BT_CLR behind the same 2 s hold: it unpairs the active Bluetooth profile, so a
+        // brushed key on FN must not trigger it. tap-preferred: only the timer triggers it; a
+        // shorter press does nothing. Usage: &btclr_hold BT_CLR_CMD 0 (BT_CLR itself expands
+        // to two cells, "BT_CLR_CMD 0", which would overflow the hold-tap's two parameters).
+        btclr_hold: btclr_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&bt>, <&none>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <2000>;
+        };
+
         // Deep sleep for both halves. &soft_off is the one stock behavior that acts on both
         // halves at once (the right half on its press, the left on its release). It is sent
         // by this macro 1 s after the key is let go, not by the key itself: by then FN and
@@ -371,13 +384,13 @@
 // |   L:BOOT    |    BRI-     |    BRI+     |             |             |             |                                                                     |             |             |             |             |             |   R:BOOT    |
 // |   TG WIN    |     BT1     |     BT2     |     BT3     |     BT4     |     BT5     |                                                                     |             |             |             |             |     INS     |     DEL     |
 // |   L:RESET   |             |    SLEEP    |             |             |             |                                                                     |     USB     |     BLE     |             |             |   M:LOCK    |   W:LOCK    |
-// |             |    BTCLR    |             |             |             |             |             |                                         |             |    CAPS     |             |    PREV     |    NEXT     |    PSCR     |             |
+// |             | BTCLR (2s)  |             |             |             |             |             |                                         |             |    CAPS     |             |    PREV     |    NEXT     |    PSCR     |             |
 //                             |             |             |             |             |  ST.ULOCK   |                                         |             |             |             |             |             |
             bindings =
      <LINK_BOOT> ,<LINK_BRI_DN>,<LINK_BRI_UP>,  <&trans>   ,  <&trans>   ,  <&trans>   ,                                                                        <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   , <LINK_BOOT> ,
     <&tog L_WIN> , <LINK_BT1>  , <LINK_BT2>  , <LINK_BT3>  , <LINK_BT4>  , <LINK_BT5>  ,                                                                        <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,  <&kp INS>  ,  <&kp DEL>  ,
     <&sys_reset> ,  <&trans>   ,<&sleep_all> ,  <&trans>   ,  <&trans>   ,  <&trans>   ,                                                                       <LINK_USB>  , <LINK_BLE>  ,  <&trans>   ,  <&trans>   , <&lock_mac> , <&lock_win> ,
-      <&trans>   ,<&bt BT_CLR> ,  <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,                                            <&trans>   , <&kp CAPS>  ,  <&trans>   ,<&kp C_PREV> ,<&kp C_NEXT> , <&kp PSCRN> ,  <&trans>   ,
+      <&trans>   ,<LINK_BTCLR> ,  <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,                                            <&trans>   , <&kp CAPS>  ,  <&trans>   ,<&kp C_PREV> ,<&kp C_NEXT> , <&kp PSCRN> ,  <&trans>   ,
                                   <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,<LINK_STUDIO>,                                            <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ,  <&trans>   ;
 
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_DN PG_UP>;
