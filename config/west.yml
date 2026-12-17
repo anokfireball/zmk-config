@@ -16,6 +16,6 @@ manifest:
     # so west picks it up as a Zephyr module automatically.
     - name: zmk-cannonkeys-keyboards
       remote: cannonkeys
-      revision: 0b6f02193686573e78a7cb1d6fd768bcf53241d0 # main
+      revision: 03bd1432e25484ab8eabaea0b9add395906adb50 # main
   self:
     path: config
